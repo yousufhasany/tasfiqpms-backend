@@ -5,6 +5,7 @@ const family = require('../controllers/familyController');
 
 router.use(auth, family.requireFamily);
 router.get('/', family.getDashboard);
+router.get('/transactions', family.listTransactions);
 router.get('/members/:id', family.getMember);
 router.post('/members', family.addMember);
 router.delete('/members/:id', family.deleteMember);

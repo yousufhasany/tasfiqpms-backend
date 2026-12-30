@@ -35,6 +35,17 @@ exports.getDashboard = async (req, res) => {
   }
 };
 
+exports.listTransactions = async (req, res) => {
+  try {
+    const transactions = await FamilyTransaction.find()
+      .sort({ date: -1, createdAt: -1 })
+      .populate('member otherMember', 'name');
+    res.json({ transactions });
+  } catch (err) {
+    res.status(500).json({ msg: 'Server error' });
+  }
+};
+
 exports.getMember = async (req, res) => {
   try {
     const member = await FamilyMember.findById(req.params.id);
